@@ -26,22 +26,20 @@ const resumes = {
           {
             org: 'Curio Digital',
             place: 'Remote',
-            roles: [
-              {
-                role: 'Account Manager & Project Director',
-                dates: 'Apr 2024 – Oct 2026',
-                bullets: [
-                  'Turned requests from Scientist.com, Augment Code, Endor Labs, Onehouse and ModelOp into a shipped backlog with design and engineering.',
-                  'Led concurrent web and digital product work, setting priority, capacity and delivery quality.'
-                ]
-              },
-              {
-                role: 'Project Manager',
-                dates: 'Jul 2023 – Apr 2024',
-                bullets: [
-                  'Owned backlog and roadmap for website products, and used delivery metrics to decide what the team built next.'
-                ]
-              }
+            role: 'Project Manager',
+            dates: 'Jul 2023 – Oct 2026',
+            bullets: [
+              'Owned backlog and roadmap for website products, and used delivery metrics to decide what the team built next.',
+              'Turned requests from Scientist.com, Augment Code, Endor Labs, Onehouse and ModelOp into a shipped backlog with design and engineering.'
+            ]
+          },
+          {
+            org: 'Centro Universitário de João Pessoa (UNIPÊ)',
+            place: 'João Pessoa, Brazil',
+            role: 'Assistant Professor',
+            dates: 'May 2025 – Feb 2026',
+            bullets: [
+              'Taught AI, mobile development, advanced web, human-computer interaction and digital health.'
             ]
           },
           {
@@ -66,27 +64,15 @@ const resumes = {
         ]
       },
       {
-        title: 'Teaching & Activities',
-        entries: [
-          {
-            org: 'Centro Universitário de João Pessoa (UNIPÊ)',
-            place: 'João Pessoa, Brazil',
-            role: 'Assistant Professor',
-            dates: 'May 2025 – Feb 2026',
-            bullets: [
-              'Taught product-adjacent courses: AI, mobile, advanced web, human-computer interaction and digital health.'
-            ]
-          }
-        ]
-      },
-      {
         title: 'Education',
         entries: [
           {
             org: 'Universidade Federal da Paraíba (UFPB)',
             place: 'João Pessoa, Brazil',
-            lines: [
-              'Domain expertise for health-tech product decisions. Ph.D. candidate, Dental Sciences (expected Feb 2027); M.S. (May 2021); D.D.S. (2018).'
+            degrees: [
+              ['Ph.D. candidate, Dental Sciences', 'Expected Feb 2027'],
+              ['M.S., Dental Sciences', 'May 2021'],
+              ['D.D.S., Dentistry', '2018']
             ]
           },
           {
@@ -136,22 +122,20 @@ const resumes = {
           {
             org: 'Curio Digital',
             place: 'Remoto',
-            roles: [
-              {
-                role: 'Account Manager & Project Director',
-                dates: 'abr. 2024 – out. 2026',
-                bullets: [
-                  'Transformei pedidos de Scientist.com, Augment Code, Endor Labs, Onehouse e ModelOp em backlog entregue, com design e engenharia.',
-                  'Liderei frentes simultâneas de web e produto digital, definindo prioridade, capacidade e qualidade da entrega.'
-                ]
-              },
-              {
-                role: 'Project Manager',
-                dates: 'jul. 2023 – abr. 2024',
-                bullets: [
-                  'Fui dono do backlog e do roadmap de produtos web, e usei métricas de entrega para decidir o que a equipe construía em seguida.'
-                ]
-              }
+            role: 'Project Manager',
+            dates: 'jul. 2023 – out. 2026',
+            bullets: [
+              'Fui dono do backlog e do roadmap de produtos web, e usei métricas de entrega para decidir o que a equipe construía em seguida.',
+              'Transformei pedidos de Scientist.com, Augment Code, Endor Labs, Onehouse e ModelOp em backlog entregue, com design e engenharia.'
+            ]
+          },
+          {
+            org: 'Centro Universitário de João Pessoa (UNIPÊ)',
+            place: 'João Pessoa, Brasil',
+            role: 'Professor Universitário',
+            dates: 'mai. 2025 – fev. 2026',
+            bullets: [
+              'Ministrei IA, desenvolvimento mobile, programação web avançada, interação humano-computador e saúde digital.'
             ]
           },
           {
@@ -176,27 +160,15 @@ const resumes = {
         ]
       },
       {
-        title: 'Docência e Atividades',
-        entries: [
-          {
-            org: 'Centro Universitário de João Pessoa (UNIPÊ)',
-            place: 'João Pessoa, Brasil',
-            role: 'Professor Universitário',
-            dates: 'mai. 2025 – fev. 2026',
-            bullets: [
-              'Ministrei disciplinas ligadas a produto: IA, mobile, web avançada, interação humano-computador e saúde digital.'
-            ]
-          }
-        ]
-      },
-      {
         title: 'Formação Acadêmica',
         entries: [
           {
             org: 'Universidade Federal da Paraíba (UFPB)',
             place: 'João Pessoa, Brasil',
-            lines: [
-              'Domínio clínico para decisão de produto em health tech. Doutorado em Ciências Odontológicas (previsão: fev. 2027); mestrado (mai. 2021); graduação em Odontologia (2018).'
+            degrees: [
+              ['Doutorado em Ciências Odontológicas', 'Previsão: fev. 2027'],
+              ['Mestrado em Ciências Odontológicas', 'mai. 2021'],
+              ['Graduação em Odontologia', '2018']
             ]
           },
           {
@@ -285,6 +257,12 @@ const order = ['ptbr', 'enus'] as const;
                         {entry.bullets.map((bullet) => <li>{bullet}</li>)}
                       </ul>
                     )}
+                    {entry.degrees?.map(([degree, date]) => (
+                      <div class="cv-row">
+                        <span>{degree}</span>
+                        <span>{date}</span>
+                      </div>
+                    ))}
                     {entry.lines && (
                       <div class="cv-row cv-line">
                         <span>{entry.lines[0]}</span>
