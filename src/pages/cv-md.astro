@@ -1,0 +1,465 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const resumes = {
+  enus: {
+    id: 'enus',
+    label: 'English (US)',
+    shortLabel: 'EN/US',
+    name: 'Davi Carneiro',
+    contact: 'João Pessoa, Brazil - davicarneirodcc@gmail.com - +55 83 98725-9495 - linkedin.com/in/davicc',
+    sections: [
+      {
+        title: 'Experience',
+        entries: [
+          {
+            org: 'LABIAL',
+            place: 'João Pessoa, Brazil',
+            role: 'Product Owner',
+            dates: 'Mar 2021 – Present',
+            bullets: [
+              'Own discovery, roadmap and launch decisions for digital health products used in field research.',
+              'Shipped Epi-Digi with a 5-person team. It supports a Colgate-Palmolive field initiative across 30+ municipalities and 200,000+ people.',
+              'Scoped FluorCheck with a 6-person team: AI that detects toothbrushing patterns and returns personalized guidance.'
+            ]
+          },
+          {
+            org: 'Curio Digital',
+            place: 'Remote',
+            roles: [
+              {
+                role: 'Account Manager & Project Director',
+                dates: 'Apr 2024 – Oct 2026',
+                bullets: [
+                  'Turned requests from Scientist.com, Augment Code, Endor Labs, Onehouse and ModelOp into a shipped backlog with design and engineering.',
+                  'Led concurrent web and digital product work, setting priority, capacity and delivery quality.'
+                ]
+              },
+              {
+                role: 'Project Manager',
+                dates: 'Jul 2023 – Apr 2024',
+                bullets: [
+                  'Owned backlog and roadmap for website products, and used delivery metrics to decide what the team built next.'
+                ]
+              }
+            ]
+          },
+          {
+            org: 'Justiça Federal na Paraíba',
+            place: 'João Pessoa, Brazil',
+            role: 'Technology Innovation Intern',
+            dates: 'Apr 2022 – Jul 2023',
+            bullets: [
+              'Shipped the CNJ Goal Tracking System, with the pipelines and dashboards used to monitor court performance.',
+              'Replaced manual deadline follow-up with a production API and automated tracking for pending legal actions.'
+            ]
+          },
+          {
+            org: 'Media4ALL Soluções em Tecnologia',
+            place: 'João Pessoa, Brazil',
+            role: 'Project Management Intern',
+            dates: 'Jan 2023 – May 2023',
+            bullets: [
+              'Turned stakeholder and client requests into a prioritized backlog and ran Scrum so the team built the highest-value item next.'
+            ]
+          }
+        ]
+      },
+      {
+        title: 'Teaching & Activities',
+        entries: [
+          {
+            org: 'Centro Universitário de João Pessoa (UNIPÊ)',
+            place: 'João Pessoa, Brazil',
+            role: 'Assistant Professor',
+            dates: 'May 2025 – Feb 2026',
+            bullets: [
+              'Taught product-adjacent courses: AI, mobile, advanced web, human-computer interaction and digital health.'
+            ]
+          }
+        ]
+      },
+      {
+        title: 'Education',
+        entries: [
+          {
+            org: 'Universidade Federal da Paraíba (UFPB)',
+            place: 'João Pessoa, Brazil',
+            lines: [
+              'Domain expertise for health-tech product decisions. Ph.D. candidate, Dental Sciences (expected Feb 2027); M.S. (May 2021); D.D.S. (2018).'
+            ]
+          },
+          {
+            org: 'Centro Universitário de João Pessoa (UNIPÊ)',
+            place: 'João Pessoa, Brazil',
+            lines: ['B.S., Computer Science. GPA 9.55/10, Summa Cum Laude'],
+            dates: 'Dec 2024'
+          },
+          {
+            org: 'Faculdade IMES',
+            place: 'Brazil',
+            lines: ['Postgraduate Specialization, Web Development'],
+            dates: 'Jan 2026'
+          }
+        ]
+      }
+    ],
+    skills: [
+      ['Product', 'discovery, roadmap decisions, prioritization, problem framing, launches, stakeholder management'],
+      ['Delivery', 'Agile, Scrum, cross-functional leadership, resource planning'],
+      ['Technical', 'software, APIs, ETL, dashboards, SQL, experimentation'],
+      ['Language', 'Portuguese (native); English (C2, EF SET).'],
+      ['Interests', 'AI products, B2B SaaS, digital health']
+    ]
+  },
+  ptbr: {
+    id: 'ptbr',
+    label: 'Português (BR)',
+    shortLabel: 'PT/BR',
+    name: 'Davi Carneiro',
+    contact: 'João Pessoa, Brasil - davicarneirodcc@gmail.com - +55 83 98725-9495 - linkedin.com/in/davicc',
+    sections: [
+      {
+        title: 'Experiência Profissional',
+        entries: [
+          {
+            org: 'LABIAL',
+            place: 'João Pessoa, Brasil',
+            role: 'Product Owner',
+            dates: 'mar. 2021 – atual',
+            bullets: [
+              'Decido discovery, roadmap e lançamento de produtos digitais de saúde usados em pesquisa de campo.',
+              'Lancei o Epi-Digi com 5 pessoas. O produto apoia uma iniciativa de campo da Colgate-Palmolive em mais de 30 municípios e 200 mil pessoas.',
+              'Defini o escopo do FluorCheck com 6 pessoas: IA que detecta padrões de escovação e devolve orientação personalizada.'
+            ]
+          },
+          {
+            org: 'Curio Digital',
+            place: 'Remoto',
+            roles: [
+              {
+                role: 'Account Manager & Project Director',
+                dates: 'abr. 2024 – out. 2026',
+                bullets: [
+                  'Transformei pedidos de Scientist.com, Augment Code, Endor Labs, Onehouse e ModelOp em backlog entregue, com design e engenharia.',
+                  'Liderei frentes simultâneas de web e produto digital, definindo prioridade, capacidade e qualidade da entrega.'
+                ]
+              },
+              {
+                role: 'Project Manager',
+                dates: 'jul. 2023 – abr. 2024',
+                bullets: [
+                  'Fui dono do backlog e do roadmap de produtos web, e usei métricas de entrega para decidir o que a equipe construía em seguida.'
+                ]
+              }
+            ]
+          },
+          {
+            org: 'Justiça Federal na Paraíba',
+            place: 'João Pessoa, Brasil',
+            role: 'Estagiário em Inovação Tecnológica',
+            dates: 'abr. 2022 – jul. 2023',
+            bullets: [
+              'Lancei o Sistema de Acompanhamento de Metas do CNJ, com pipelines e dashboards de desempenho institucional.',
+              'Substituí o controle manual de prazos por API em produção e rastreamento automático.'
+            ]
+          },
+          {
+            org: 'Media4ALL Soluções em Tecnologia',
+            place: 'João Pessoa, Brasil',
+            role: 'Estagiário em Gestão de Projetos',
+            dates: 'jan. 2023 – mai. 2023',
+            bullets: [
+              'Transformei pedidos de clientes em backlog priorizado e conduzi o Scrum pelo item de maior valor.'
+            ]
+          }
+        ]
+      },
+      {
+        title: 'Docência e Atividades',
+        entries: [
+          {
+            org: 'Centro Universitário de João Pessoa (UNIPÊ)',
+            place: 'João Pessoa, Brasil',
+            role: 'Professor Universitário',
+            dates: 'mai. 2025 – fev. 2026',
+            bullets: [
+              'Ministrei disciplinas ligadas a produto: IA, mobile, web avançada, interação humano-computador e saúde digital.'
+            ]
+          }
+        ]
+      },
+      {
+        title: 'Formação Acadêmica',
+        entries: [
+          {
+            org: 'Universidade Federal da Paraíba (UFPB)',
+            place: 'João Pessoa, Brasil',
+            lines: [
+              'Domínio clínico para decisão de produto em health tech. Doutorado em Ciências Odontológicas (previsão: fev. 2027); mestrado (mai. 2021); graduação em Odontologia (2018).'
+            ]
+          },
+          {
+            org: 'Centro Universitário de João Pessoa (UNIPÊ)',
+            place: 'João Pessoa, Brasil',
+            lines: ['Bacharelado em Ciência da Computação. Média 9,55/10, Summa Cum Laude'],
+            dates: 'dez. 2024'
+          },
+          {
+            org: 'Faculdade IMES',
+            place: 'Brasil',
+            lines: ['Especialização em Desenvolvimento Web'],
+            dates: 'jan. 2026'
+          }
+        ]
+      }
+    ],
+    skills: [
+      ['Produto', 'discovery, decisão de roadmap, priorização, definição de problema, lançamentos, gestão de stakeholders'],
+      ['Entrega', 'Ágil, Scrum, liderança multidisciplinar, planejamento de recursos'],
+      ['Técnicas', 'software, APIs, ETL, dashboards, SQL, experimentação'],
+      ['Idiomas', 'português (nativo); inglês (C2, EF SET).'],
+      ['Interesses', 'produtos com IA, SaaS B2B, saúde digital']
+    ]
+  }
+};
+
+const order = ['ptbr', 'enus'] as const;
+---
+
+<Layout title="davi.cc | CV-MD" wide noIndex>
+  <section class="cv-page" data-default-doc="ptbr">
+    <aside class="cv-sidebar-col">
+      <div class="cv-tabs-card">
+        <div class="cv-tabs" role="tablist" aria-label="Resume versions">
+          {order.map((id) => (
+            <button
+              type="button"
+              class={`cv-tab${id === 'ptbr' ? ' is-active' : ''}`}
+              role="tab"
+              aria-selected={id === 'ptbr' ? 'true' : 'false'}
+              data-doc-id={id}
+            >
+              {resumes[id].shortLabel}
+            </button>
+          ))}
+        </div>
+      </div>
+    </aside>
+
+    <article class="cv-document-shell">
+      {order.map((id) => {
+        const resume = resumes[id];
+        return (
+          <div class={`cv-sheet${id === 'ptbr' ? ' is-active' : ''}`} data-doc-id={id} lang={id === 'ptbr' ? 'pt-BR' : 'en-US'}>
+            <h1>{resume.name}</h1>
+            <p class="cv-contact">{resume.contact}</p>
+            {resume.sections.map((section) => (
+              <section>
+                <h2>{section.title}</h2>
+                {section.entries.map((entry) => (
+                  <div class="cv-entry">
+                    <div class="cv-row">
+                      <strong>{entry.org}</strong>
+                      <span>{entry.place}</span>
+                    </div>
+                    {entry.role && (
+                      <div class="cv-row">
+                        <strong>{entry.role}</strong>
+                        <span>{entry.dates}</span>
+                      </div>
+                    )}
+                    {entry.roles?.map((item) => (
+                      <>
+                        <div class="cv-row">
+                          <strong>{item.role}</strong>
+                          <span>{item.dates}</span>
+                        </div>
+                        <ul>
+                          {item.bullets.map((bullet) => <li>{bullet}</li>)}
+                        </ul>
+                      </>
+                    ))}
+                    {entry.bullets && (
+                      <ul>
+                        {entry.bullets.map((bullet) => <li>{bullet}</li>)}
+                      </ul>
+                    )}
+                    {entry.lines && (
+                      <div class="cv-row cv-line">
+                        <span>{entry.lines[0]}</span>
+                        {entry.dates && <span>{entry.dates}</span>}
+                      </div>
+                    )}
+                  </div>
+                ))}
+              </section>
+            ))}
+            <h2>{id === 'ptbr' ? 'Competências e Interesses' : 'Skills & Interests'}</h2>
+            {resume.skills.map(([label, value], index) => (
+              <p class={`cv-skill${index >= 3 ? ' cv-skill-inline' : ''}`}>
+                <strong>{label}:</strong> {value}
+              </p>
+            ))}
+          </div>
+        );
+      })}
+    </article>
+  </section>
+
+  <style>
+    .cv-page {
+      display: grid;
+      grid-template-columns: minmax(180px, 220px) minmax(0, 1fr);
+      gap: 1rem;
+      align-items: start;
+    }
+
+    .cv-sidebar-col {
+      position: sticky;
+      top: 1.5rem;
+    }
+
+    .cv-tabs-card,
+    .cv-document-shell {
+      border: 1px solid color-mix(in oklab, var(--color-border) 70%, transparent);
+      background: color-mix(in oklab, var(--color-surface) 96%, transparent);
+      border-radius: var(--border-radius-sm);
+      box-shadow: var(--shadow-surface);
+      padding: 1rem;
+    }
+
+    .cv-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.5rem;
+    }
+
+    .cv-tab {
+      appearance: none;
+      border: 1px solid color-mix(in oklab, var(--color-border) 75%, transparent);
+      background: color-mix(in oklab, var(--color-bg) 92%, transparent);
+      color: inherit;
+      border-radius: 10px;
+      padding: 0.5rem 0.4rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .cv-tab.is-active {
+      background: color-mix(in oklab, var(--color-surface) 98%, transparent);
+      border-color: color-mix(in oklab, var(--color-text) 22%, transparent);
+    }
+
+    .cv-sheet {
+      display: none;
+      max-width: 8.5in;
+      margin: 0 auto;
+      background: #fff;
+      color: #111;
+      padding: 0.55in 0.6in;
+      font-family: Calibri, 'Segoe UI', sans-serif;
+      font-size: 11pt;
+      line-height: 1.15;
+    }
+
+    .cv-sheet.is-active {
+      display: block;
+    }
+
+    .cv-sheet h1,
+    .cv-sheet h2,
+    .cv-contact {
+      text-align: center;
+      color: #111;
+    }
+
+    .cv-sheet h1 {
+      font-size: 16pt;
+      margin-bottom: 0.15rem;
+    }
+
+    .cv-contact {
+      font-size: 10.5pt;
+      margin-bottom: 0.7rem;
+    }
+
+    .cv-sheet h2 {
+      font-size: 12pt;
+      margin: 0.7rem 0 0.3rem;
+    }
+
+    .cv-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .cv-row span:last-child {
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .cv-line span:first-child {
+      white-space: normal;
+    }
+
+    .cv-sheet ul {
+      margin: 0.05rem 0 0.25rem 1.1rem;
+      padding: 0;
+    }
+
+    .cv-sheet li {
+      margin: 0;
+    }
+
+    .cv-skill {
+      color: #111;
+      margin: 0;
+    }
+
+    .cv-skill-inline {
+      display: inline;
+    }
+
+    .cv-skill-inline + .cv-skill-inline::before {
+      content: ' ';
+    }
+
+    @media (max-width: 800px) {
+      .cv-page {
+        grid-template-columns: 1fr;
+      }
+
+      .cv-sidebar-col {
+        position: static;
+      }
+
+      .cv-sheet {
+        padding: 1rem;
+      }
+    }
+  </style>
+
+  <script>
+    const root = document.querySelector('.cv-page');
+    if (root && root.dataset.ready !== 'true') {
+      root.dataset.ready = 'true';
+      const tabs = root.querySelectorAll('.cv-tab');
+      const sheets = root.querySelectorAll('.cv-sheet');
+      tabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          const id = tab.getAttribute('data-doc-id');
+          tabs.forEach((item) => {
+            const active = item === tab;
+            item.classList.toggle('is-active', active);
+            item.setAttribute('aria-selected', active ? 'true' : 'false');
+          });
+          sheets.forEach((sheet) => {
+            sheet.classList.toggle('is-active', sheet.getAttribute('data-doc-id') === id);
+          });
+        });
+      });
+    }
+  </script>
+</Layout>
