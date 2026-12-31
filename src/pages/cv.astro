@@ -10,25 +10,6 @@ const initialDocument = documents[0]!;
 <Layout title="davi.cc | Resume" wide>
   <section class="cv-page" data-default-doc={initialDocument.id}>
     <aside class="cv-sidebar-col">
-      <div class="cv-tabs-card">
-        <div class="cv-tabs" role="tablist" data-i18n-aria-label="cv.versions" aria-label="Resume versions">
-          {documents.map((doc) => (
-            <button
-              type="button"
-              class={`cv-tab${doc.id === initialDocument.id ? ' is-active' : ''}`}
-              role="tab"
-              aria-selected={doc.id === initialDocument.id ? 'true' : 'false'}
-              aria-controls="cv-embed"
-              aria-label={doc.label}
-              title={doc.label}
-              data-doc-id={doc.id}
-            >
-              {doc.shortLabel}
-            </button>
-          ))}
-        </div>
-      </div>
-
       <div class="cv-actions">
         <a
           id="download-pdf-link"
@@ -78,7 +59,6 @@ const initialDocument = documents[0]!;
       top: 1.5rem;
     }
 
-    .cv-tabs-card,
     .cv-document-shell,
     .cv-actions {
       border: 1px solid color-mix(in oklab, var(--color-border) 70%, transparent);
@@ -88,18 +68,6 @@ const initialDocument = documents[0]!;
       padding: 1rem;
     }
 
-    .cv-tabs-card {
-      display: grid;
-      gap: 0.65rem;
-    }
-
-    .cv-tabs {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 0.5rem;
-    }
-
-    .cv-tab,
     .btn {
       appearance: none;
       border: 1px solid color-mix(in oklab, var(--color-border) 75%, transparent);
@@ -114,13 +82,6 @@ const initialDocument = documents[0]!;
       transition: background-color 180ms ease, border-color 180ms ease, opacity 180ms ease;
     }
 
-    .cv-tab {
-      width: 100%;
-      text-align: center;
-      font-size: 0.86rem;
-      padding: 0.5rem 0.4rem;
-    }
-
     .btn {
       display: inline-flex;
       align-items: center;
@@ -129,17 +90,10 @@ const initialDocument = documents[0]!;
       width: 100%;
     }
 
-    .cv-tab:hover,
     .btn:hover {
       background: color-mix(in oklab, var(--color-bg) 82%, transparent);
       border-color: color-mix(in oklab, var(--color-border) 88%, transparent);
       opacity: 0.8;
-    }
-
-    .cv-tab.is-active {
-      background: color-mix(in oklab, var(--color-surface) 98%, transparent);
-      border-color: color-mix(in oklab, var(--color-text) 22%, transparent);
-      box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--color-text) 10%, transparent);
     }
 
     .cv-actions {
@@ -202,10 +156,6 @@ const initialDocument = documents[0]!;
     }
 
     @media (max-width: 768px) {
-      .cv-tabs {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-
       .cv-actions {
         grid-template-columns: 1fr;
       }
@@ -230,7 +180,6 @@ const initialDocument = documents[0]!;
       const embedElement = document.getElementById('cv-embed');
       const downloadLink = document.getElementById('download-pdf-link');
       const shareButton = document.getElementById('share-cv');
-      const tabElements = Array.from(document.querySelectorAll('.cv-tab'));
 
       if (!pageRoot || !dataElement || !embedElement || !downloadLink) return;
       if (pageRoot.dataset.initialized === 'true') return;
@@ -258,12 +207,6 @@ const initialDocument = documents[0]!;
         downloadLink.href = doc.pdfUrl;
         downloadLink.setAttribute('data-doc-id', doc.id);
         downloadLink.setAttribute('data-file-name', doc.fileName);
-
-        tabElements.forEach((tab) => {
-          const isActive = tab.getAttribute('data-doc-id') === doc.id;
-          tab.classList.toggle('is-active', isActive);
-          tab.setAttribute('aria-selected', isActive ? 'true' : 'false');
-        });
       };
 
       const preferredDocument = () => {
@@ -283,13 +226,6 @@ const initialDocument = documents[0]!;
       document.addEventListener('astro:before-swap', () => {
         mobileQuery.onchange = null;
       }, { once: true });
-
-      tabElements.forEach((tab) => {
-        tab.onclick = () => {
-          const docId = tab.getAttribute('data-doc-id');
-          if (docId) setActiveDocument(docId);
-        };
-      });
 
       if (shareButton) {
         shareButton.onclick = async () => {
